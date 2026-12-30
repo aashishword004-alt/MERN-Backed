@@ -1,0 +1,296 @@
+# REAL ESTATE MANAGEMENT SYSTEM
+### Software Project Documentation
+
+**Project Type:** Full Stack Web Application  
+**Technology:** MERN Stack  
+**Frontend:** React.js, Bootstrap  
+**Backend:** Node.js, Express.js  
+**Database:** MongoDB  
+**API Testing:** Postman  
+---
+
+# 1. Project Overview
+
+The Real Estate Management System is a web-based platform designed to simplify property buying, selling, renting, and management.
+
+The platform connects property owners, real estate agents, and customers through a centralized application.
+
+Property owners and agents can publish property listings, manage enquiries, and schedule property visits. Customers can search for properties, view property details, save favourites, and contact property owners or agents.
+
+Administrators can manage users, property listings, enquiries, and platform activities through an administrative dashboard.
+
+# 2. Project Objectives
+
+- Develop a centralized real estate management platform.
+- Allow users to buy, sell, and rent properties.
+- Provide advanced property search and filtering.
+- Simplify communication between buyers and property agents.
+- Manage property listings and customer enquiries.
+- Provide an administrative dashboard.
+- Maintain secure authentication and authorization.
+
+# 3. User Roles
+
+The system will have four primary user roles.
+
+### 3.1 Admin
+- Manage all registered users.
+- Manage property listings.
+- Approve or reject property submissions.
+- Manage agents and owners.
+- Monitor enquiries and platform activities.
+- View dashboard statistics.
+
+### 3.2 Property Owner
+- Register and log in.
+- Add new properties.
+- Update property information.
+- Upload property images.
+- Manage property availability.
+- View customer enquiries.
+- Schedule property visits.
+
+### 3.3 Real Estate Agent
+- Manage assigned properties.
+- Publish property listings.
+- Communicate with customers.
+- Manage customer enquiries.
+- Schedule property visits.
+- Track property status.
+
+### 3.4 Customer (Buyer/Renter)
+- Register and log in.
+- Browse available properties.
+- Search properties by location.
+- Filter properties by price and type.
+- View property details.
+- Save favourite properties.
+- Send property enquiries.
+- Request property visits.
+
+# 4. Main System Modules
+
+## 4.1 Authentication Module
+- User registration.
+- User login.
+- Forgot password.
+- Reset password.
+- JWT authentication.
+- Role-based authorization.
+
+## 4.2 Property Management Module
+- Add property.
+- Edit property.
+- Delete property.
+- Upload multiple images.
+- Manage property descriptions.
+- Set property price.
+- Manage property availability.
+
+## 4.3 Property Search Module
+- Search by city and location.
+- Filter by minimum and maximum price.
+- Filter by property type.
+- Filter by bedrooms and bathrooms.
+- Filter by sale or rental.
+- Sort by price and latest listings.
+
+## 4.4 Favourite Module
+- Add property to favourites.
+- Remove property from favourites.
+- Display saved properties.
+
+## 4.5 Enquiry Management Module
+- Customers can submit enquiries.
+- Owners and agents can view enquiries.
+- Update enquiry status.
+- Track customer communication.
+
+## 4.6 Property Visit Module
+- Customers can request property visits.
+- Select preferred visit date and time.
+- Owners or agents can accept or reject requests.
+- Manage scheduled visits.
+
+## 4.7 Admin Dashboard
+- Total registered users.
+- Total properties.
+- Available properties.
+- Pending property approvals.
+- Total enquiries.
+- Total scheduled visits.
+
+# 5. Functional Requirements
+
+| ID | Requirement |
+|---|---|
+| FR01 | User registration and login |
+| FR02 | Role-based access control |
+| FR03 | Property CRUD operations |
+| FR04 | Property image uploads |
+| FR05 | Property searching and filtering |
+| FR06 | Favourite property management |
+| FR07 | Customer enquiry management |
+| FR08 | Property visit scheduling |
+| FR09 | Admin property approval |
+| FR10 | Dashboard statistics |
+
+# 6. Non-Functional Requirements
+
+- **Security:** Password hashing and JWT authentication.
+- **Performance:** Optimized API responses and database queries.
+- **Scalability:** Modular backend architecture.
+- **Usability:** Responsive and user-friendly interface.
+- **Reliability:** Proper error handling and validation.
+- **Maintainability:** Organized MVC architecture.
+
+# 7. Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| Styling | HTML, CSS, Bootstrap |
+| Backend | Node.js |
+| Framework | Express.js |
+| Database | MongoDB |
+| Authentication | JWT |
+| Password Security | Argon2 or bcrypt |
+| Image Storage | Cloudinary |
+| API Testing | Postman |
+| Version Control | Git and GitHub |
+| Deployment | Netlify / Render |
+
+# 8. Database Design
+
+Proposed MongoDB collections:
+
+### 8.1 Users
+- _id
+- name
+- email
+- password
+- phone
+- role
+- profilePhoto
+- createdAt
+
+### 8.2 Properties
+- _id
+- title
+- description
+- propertyType
+- listingType (Sale/Rent)
+- price
+- location
+- address
+- bedrooms
+- bathrooms
+- area
+- images
+- ownerId
+- agentId
+- status
+- approvalStatus
+- createdAt
+
+### 8.3 Favourites
+- _id
+- userId
+- propertyId
+- createdAt
+
+### 8.4 Enquiries
+- _id
+- customerId
+- propertyId
+- ownerId
+- message
+- contactNumber
+- status
+- createdAt
+
+### 8.5 Visits
+- _id
+- customerId
+- propertyId
+- ownerId
+- visitDate
+- visitTime
+- status
+- createdAt
+
+# 9. Proposed Backend API Structure
+
+Base URL: `/api`
+
+### Authentication
+- POST `/auth/register`
+- POST `/auth/login`
+- POST `/auth/forgot-password`
+- POST `/auth/reset-password`
+
+### Users
+- GET `/users/profile`
+- PUT `/users/update`
+- GET `/users`
+- DELETE `/users/:id`
+
+### Properties
+- POST `/properties/create`
+- GET `/properties`
+- GET `/properties/:id`
+- PUT `/properties/:id`
+- DELETE `/properties/:id`
+- GET `/properties/search`
+
+### Favourites
+- POST `/favourites/:propertyId`
+- GET `/favourites`
+- DELETE `/favourites/:propertyId`
+
+### Enquiries
+- POST `/enquiries/create`
+- GET `/enquiries`
+- PUT `/enquiries/:id/status`
+
+### Visits
+- POST `/visits/create`
+- GET `/visits`
+- PUT `/visits/:id/status`
+
+### Admin
+- GET `/admin/dashboard`
+- GET `/admin/users`
+- GET `/admin/properties/pending`
+- PUT `/admin/properties/:id/approve`
+- PUT `/admin/properties/:id/reject`
+
+# 10. Project Folder Structure
+
+```text
+real-estate-management/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   └── assets/
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   ├── uploads/
+│   ├── utils/
+│   ├── app.js
+│   └── package.json
+│
+└── README.md
